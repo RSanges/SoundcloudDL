@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SoundCloud Sync{% endblock %}
+
+{% block content %}
+<div class="app-container">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" class="soundcloud-icon">
+                    <path
+                        d="M11.56 8.87V17h8.76c1.85-.13 3.32-1.64 3.32-3.5 0-1.93-1.57-3.5-3.5-3.5-.45 0-.88.09-1.28.25-.62-2.47-2.88-4.3-5.56-4.3-1.06 0-2.05.28-2.91.77V8.87h1.17z" />
+                    <rect x="9" y="9" width="1.5" height="8" rx=".75" />
+                    <rect x="6" y="11" width="1.5" height="6" rx=".75" />
+                    <rect x="3" y="13" width="1.5" height="4" rx=".75" />
+                    <rect x="0" y="14" width="1.5" height="3" rx=".75" />
+                </svg>
+                <h1>SoundCloud Sync</h1>
+            </div>
+            <div class="header-actions">
+                <span class="user-email">{{ current_user.email }}</span>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-ghost">Déconnexion</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Username Section -->
+        <section class="section">
+            <div class="card">
+                <h2>Profil SoundCloud</h2>
+                <div class="input-group">
+                    <input type="text" id="usernameInput" placeholder="Entrez votre pseudo SoundCloud"
+                        value="{{ current_user.soundcloud_username or '' }}">
+                    <button id="loadPlaylistsBtn" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" class="btn-icon">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                        </svg>
+                        Charger
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Playlists Section -->
+        <section class="section" id="playlistsSection" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Playlists</h2>
+                    <button id="selectAllPlaylists" class="btn btn-ghost btn-sm">Tout sélectionner</button>
+                </div>
+                <div id="playlistsList" class="playlists-grid"></div>
+                <button id="loadTracksBtn" class="btn btn-primary" style="margin-top: 1rem; display: none;">
+                    Voir les morceaux
+                </button>
+            </div>
+        </section>
+
+        <!-- Tracks Section -->
+        <section class="section" id="tracksSection" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Morceaux</h2>
+                    <div class="track-actions">
+                        <button id="selectAllTracks" class="btn btn-ghost btn-sm">Tout sélectionner</button>
+                        <button id="selectNewTracks" class="btn btn-ghost btn-sm">Nouveaux uniquement</button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div id="trackStats" class="stats-bar"></div>
+
+                <!-- Tracks List -->
+                <div id="tracksList" class="tracks-list"></div>
+
+                <!-- Download Actions -->
+                <div class="download-actions">
+                    <button id="downloadAllBtn" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" class="btn-icon">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                        </svg>
+                        Tout télécharger
+                    </button>
+                    <button id="downloadNewBtn" class="btn btn-secondary btn-lg">
+                        <svg viewBox="0 0 24 24" class="btn-icon">
+                            <path
+                                d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z" />
+                        </svg>
+                        Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Modal -->
+        <div id="progressModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Téléchargement en cours...</h3>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p id="progressText">Préparation...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+</div>
+{% endblock %}

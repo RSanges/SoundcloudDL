@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Connexion - SoundCloud Sync{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <svg viewBox="0 0 24 24" class="soundcloud-icon">
+                <path
+                    d="M11.56 8.87V17h8.76c1.85-.13 3.32-1.64 3.32-3.5 0-1.93-1.57-3.5-3.5-3.5-.45 0-.88.09-1.28.25-.62-2.47-2.88-4.3-5.56-4.3-1.06 0-2.05.28-2.91.77V8.87h1.17z" />
+                <rect x="9" y="9" width="1.5" height="8" rx=".75" />
+                <rect x="6" y="11" width="1.5" height="6" rx=".75" />
+                <rect x="3" y="13" width="1.5" height="4" rx=".75" />
+                <rect x="0" y="14" width="1.5" height="3" rx=".75" />
+            </svg>
+            <h1>SoundCloud Sync</h1>
+        </div>
+
+        <h2>Connexion</h2>
+
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="votre@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Se connecter</button>
+        </form>
+
+        <p class="auth-footer">
+            Pas encore de compte ? <a href="{{ url_for('auth.register') }}">S'inscrire</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

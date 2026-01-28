@@ -1,0 +1,7 @@
+# Ignore data and temp files
+data/
+*.db
+__pycache__/
+*.pyc
+.env
+venv/
