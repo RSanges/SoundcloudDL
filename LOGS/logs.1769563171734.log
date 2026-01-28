@@ -1,0 +1,1001 @@
+2026-01-28T01:18:55.244915246Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:18:55.244919133Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.244922625Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.244926593Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:18:55.244931104Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:18:55.244933166Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:18:55.244939587Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:18:55.244940297Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:18:55.244948164Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.244954601Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:18:55.244960333Z [err]      return create_engine(url, **options)
+2026-01-28T01:18:55.246779802Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.246781358Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:18:55.246785300Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:18:55.246788642Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:18:55.246792600Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:18:55.246798344Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.246799378Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:18:55.246804533Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:18:55.246806414Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.246812098Z [err]      import psycopg2
+2026-01-28T01:18:55.246816594Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:18:55.246821463Z [err]  No module named 'psycopg2'
+2026-01-28T01:18:55.246826691Z [err]  [2026-01-28 01:18:54 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:18:55.246828102Z [err]      worker.init_process()
+2026-01-28T01:18:55.246832037Z [err]  [2026-01-28 01:18:55 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:18:55.246837586Z [err]  Traceback (most recent call last):
+2026-01-28T01:18:55.246838358Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:18:55.246843226Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:18:55.246845141Z [err]      self.load_wsgi()
+2026-01-28T01:18:55.246850066Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:18:55.248334328Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:18:55.248339174Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:18:55.248344683Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.248345948Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.248353274Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:18:55.248353331Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:18:55.248359361Z [err]      self.callable = self.load()
+2026-01-28T01:18:55.248361798Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:18:55.248365763Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:18:55.248369583Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:18:55.248374953Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:18:55.248393783Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:18:55.248405503Z [err]      return self.load_wsgiapp()
+2026-01-28T01:18:55.248412673Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.248419167Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:18:55.248427658Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:18:55.248435616Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.248442555Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:18:55.248448007Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:18:55.248456129Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.248461552Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:18:55.250344622Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.250353590Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:18:55.250359294Z [err]      return create_engine(url, **options)
+2026-01-28T01:18:55.250364794Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.250369834Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:18:55.250375939Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:18:55.250380387Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:18:55.250385081Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.250391926Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:18:55.250396434Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:18:55.250400683Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:18:55.250407105Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:18:55.250414266Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:18:55.250422049Z [err]      db.init_app(app)
+2026-01-28T01:18:55.250430202Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:18:55.250437384Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:18:55.250443642Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.250451172Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:18:55.250459539Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:18:55.251576677Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:55.251582588Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:18:55.251588355Z [err]      import psycopg2
+2026-01-28T01:18:55.251594102Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:18:55.251599664Z [err]  No module named 'psycopg2'
+2026-01-28T01:18:55.251606286Z [err]  [2026-01-28 01:18:55 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:18:55.251612362Z [err]  [2026-01-28 01:18:55 +0000] [1] [ERROR] Worker (pid:2) exited with code 3.
+2026-01-28T01:18:55.251620028Z [err]  [2026-01-28 01:18:55 +0000] [1] [INFO] Worker (pid:3) was sent SIGTERM!
+2026-01-28T01:18:55.338074909Z [err]  [2026-01-28 01:18:55 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:18:55.338080377Z [err]  [2026-01-28 01:18:55 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2026-01-28T01:18:56.372304485Z [err]  [2026-01-28 01:18:56 +0000] [1] [INFO] Starting gunicorn 24.1.1
+2026-01-28T01:18:56.372316025Z [err]  [2026-01-28 01:18:56 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+2026-01-28T01:18:56.372323644Z [err]  [2026-01-28 01:18:56 +0000] [1] [INFO] Using worker: sync
+2026-01-28T01:18:56.379664282Z [err]  [2026-01-28 01:18:56 +0000] [2] [INFO] Booting worker with pid: 2
+2026-01-28T01:18:56.458254839Z [err]  [2026-01-28 01:18:56 +0000] [3] [INFO] Booting worker with pid: 3
+2026-01-28T01:18:56.786928859Z [err]  [2026-01-28 01:18:56 +0000] [2] [ERROR] Exception in worker process
+2026-01-28T01:18:56.786941800Z [err]  Traceback (most recent call last):
+2026-01-28T01:18:56.786948063Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:18:56.786953425Z [err]      worker.init_process()
+2026-01-28T01:18:56.786958474Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:18:56.786965173Z [err]      self.load_wsgi()
+2026-01-28T01:18:56.786971530Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:18:56.786976738Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:18:56.786981911Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.786987896Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:18:56.786994479Z [err]      self.callable = self.load()
+2026-01-28T01:18:56.787000810Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:18:56.787013987Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:18:56.787021268Z [err]      return self.load_wsgiapp()
+2026-01-28T01:18:56.787026654Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.787032306Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:18:56.787039464Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:18:56.787044967Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.787050225Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:18:56.787055926Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:18:56.787060745Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.789372229Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:18:56.789378233Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:18:56.789383246Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.789388001Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:18:56.789392727Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:18:56.789402972Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:18:56.789407356Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:18:56.789411845Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:18:56.789416540Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:18:56.789421306Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:18:56.789425862Z [err]      db.init_app(app)
+2026-01-28T01:18:56.789431107Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:18:56.789435953Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:18:56.789440525Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.789444898Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:18:56.789449298Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:18:56.789463078Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.789471051Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:18:56.789475827Z [err]      return create_engine(url, **options)
+2026-01-28T01:18:56.790761680Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.790766107Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:18:56.790770393Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:18:56.790775006Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:18:56.790780576Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.790784741Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:18:56.790789122Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:18:56.790793232Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:56.790797276Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:18:56.790801512Z [err]      import psycopg2
+2026-01-28T01:18:56.790806322Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:18:56.790812345Z [err]  No module named 'psycopg2'
+2026-01-28T01:18:56.790818350Z [err]  [2026-01-28 01:18:56 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:18:57.314625671Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.314638830Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:18:57.314646032Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:18:57.314653622Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.314712882Z [err]  [2026-01-28 01:18:56 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:18:57.314718589Z [err]  Traceback (most recent call last):
+2026-01-28T01:18:57.314723281Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:18:57.314727814Z [err]      worker.init_process()
+2026-01-28T01:18:57.314731912Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:18:57.314737712Z [err]      self.load_wsgi()
+2026-01-28T01:18:57.314743132Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:18:57.314748031Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:18:57.314752109Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.314756506Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:18:57.314760566Z [err]      self.callable = self.load()
+2026-01-28T01:18:57.314765805Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:18:57.314771109Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:18:57.314775712Z [err]      return self.load_wsgiapp()
+2026-01-28T01:18:57.314781255Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.314785966Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:18:57.314789774Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:18:57.318187424Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:18:57.318197986Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:18:57.318204337Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:18:57.318210680Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:18:57.318216944Z [err]      db.init_app(app)
+2026-01-28T01:18:57.318220626Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:18:57.318226305Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:18:57.318226317Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:18:57.318232103Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.318234851Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:18:57.318237720Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:18:57.318243649Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:18:57.318243669Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.318249572Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:18:57.318252079Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:18:57.318258660Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:18:57.318264195Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.318270660Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:18:57.318282394Z [err]      return create_engine(url, **options)
+2026-01-28T01:18:57.319535496Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.319539816Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:18:57.319547160Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:18:57.319552277Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:18:57.319556031Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.319561375Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:18:57.319565091Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:18:57.319568751Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:57.319572571Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:18:57.319576718Z [err]      import psycopg2
+2026-01-28T01:18:57.319580387Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:18:57.319584526Z [err]  No module named 'psycopg2'
+2026-01-28T01:18:57.319588087Z [err]  [2026-01-28 01:18:56 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:18:57.319591831Z [err]  [2026-01-28 01:18:56 +0000] [1] [ERROR] Worker (pid:2) exited with code 3.
+2026-01-28T01:18:57.319596371Z [err]  [2026-01-28 01:18:57 +0000] [1] [INFO] Worker (pid:3) was sent SIGTERM!
+2026-01-28T01:18:57.319600224Z [err]  [2026-01-28 01:18:57 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:18:57.319603997Z [err]  [2026-01-28 01:18:57 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2026-01-28T01:18:58.422481129Z [err]  [2026-01-28 01:18:58 +0000] [1] [INFO] Starting gunicorn 24.1.1
+2026-01-28T01:18:58.422485047Z [err]  [2026-01-28 01:18:58 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+2026-01-28T01:18:58.422489747Z [err]  [2026-01-28 01:18:58 +0000] [1] [INFO] Using worker: sync
+2026-01-28T01:18:58.422493721Z [err]  [2026-01-28 01:18:58 +0000] [2] [INFO] Booting worker with pid: 2
+2026-01-28T01:18:58.422497429Z [err]  [2026-01-28 01:18:58 +0000] [3] [INFO] Booting worker with pid: 3
+2026-01-28T01:18:58.572897394Z [err]  [2026-01-28 01:18:58 +0000] [2] [ERROR] Exception in worker process
+2026-01-28T01:18:58.572905735Z [err]  Traceback (most recent call last):
+2026-01-28T01:18:58.572912336Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:18:58.572918266Z [err]      worker.init_process()
+2026-01-28T01:18:58.572923862Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:18:58.572928933Z [err]      self.load_wsgi()
+2026-01-28T01:18:58.572933025Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:18:58.572936957Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:18:58.572940937Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.572944860Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:18:58.572948870Z [err]      self.callable = self.load()
+2026-01-28T01:18:58.572954113Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:18:58.572958189Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:18:58.572962102Z [err]      return self.load_wsgiapp()
+2026-01-28T01:18:58.572968641Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.572973110Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:18:58.572977362Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:18:58.572981207Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.572985871Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:18:58.572990253Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:18:58.572994465Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.574973061Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:18:58.574982857Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:18:58.574989876Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.574990079Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.574996574Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:18:58.575003532Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:18:58.575006198Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:18:58.575010455Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:18:58.575016246Z [err]      return create_engine(url, **options)
+2026-01-28T01:18:58.575017934Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:18:58.575024902Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:18:58.575031627Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:18:58.575037272Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:18:58.575042782Z [err]      db.init_app(app)
+2026-01-28T01:18:58.575048654Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:18:58.575054183Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:18:58.575059589Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.575065387Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:18:58.575070929Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:18:58.577226580Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.577234388Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:18:58.577239294Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:18:58.577244246Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:18:58.577248197Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.577252701Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:18:58.577257245Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:18:58.577261356Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.577270395Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:18:58.577276413Z [err]      import psycopg2
+2026-01-28T01:18:58.577280621Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:18:58.577285118Z [err]  No module named 'psycopg2'
+2026-01-28T01:18:58.577289856Z [err]  [2026-01-28 01:18:58 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:18:58.616341945Z [err]  [2026-01-28 01:18:58 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:18:58.616346426Z [err]  Traceback (most recent call last):
+2026-01-28T01:18:58.616351289Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:18:58.616355565Z [err]      worker.init_process()
+2026-01-28T01:18:58.616361273Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:18:58.616365389Z [err]      self.load_wsgi()
+2026-01-28T01:18:58.616369247Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:18:58.616373325Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:18:58.616378289Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.616384019Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:18:58.616389135Z [err]      self.callable = self.load()
+2026-01-28T01:18:58.616394025Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:18:58.616399357Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:18:58.616404202Z [err]      return self.load_wsgiapp()
+2026-01-28T01:18:58.616410397Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.616414926Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:18:58.616420061Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:18:58.616425086Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.616429938Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:18:58.616435989Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:18:58.616442732Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.617770301Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:18:58.617780943Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:18:58.617788514Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.617794712Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:18:58.617805001Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:18:58.617812045Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:18:58.617818196Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:18:58.617854386Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:18:58.617863847Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:18:58.617871032Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:18:58.617876840Z [err]      db.init_app(app)
+2026-01-28T01:18:58.617885591Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:18:58.617891002Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:18:58.617895759Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.617900248Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:18:58.617904664Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:18:58.617909480Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.617916891Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:18:58.617928025Z [err]      return create_engine(url, **options)
+2026-01-28T01:18:58.620487962Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.620495571Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:18:58.620505161Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:18:58.620511103Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:18:58.620517974Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.620523769Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:18:58.620529969Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:18:58.620536441Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:18:58.620542908Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:18:58.620550767Z [err]      import psycopg2
+2026-01-28T01:18:58.620557333Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:18:58.620564272Z [err]  No module named 'psycopg2'
+2026-01-28T01:18:58.620570114Z [err]  [2026-01-28 01:18:58 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:18:58.742434601Z [err]  [2026-01-28 01:18:58 +0000] [1] [ERROR] Worker (pid:2) exited with code 3.
+2026-01-28T01:18:59.499306388Z [err]  [2026-01-28 01:18:58 +0000] [1] [INFO] Worker (pid:3) was sent SIGTERM!
+2026-01-28T01:18:59.499313298Z [err]  [2026-01-28 01:18:58 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:18:59.499320624Z [err]  [2026-01-28 01:18:58 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2026-01-28T01:19:00.612235896Z [err]  [2026-01-28 01:19:00 +0000] [1] [INFO] Starting gunicorn 24.1.1
+2026-01-28T01:19:00.612242542Z [err]  [2026-01-28 01:19:00 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+2026-01-28T01:19:00.612248363Z [err]  [2026-01-28 01:19:00 +0000] [1] [INFO] Using worker: sync
+2026-01-28T01:19:00.612253797Z [err]  [2026-01-28 01:19:00 +0000] [2] [INFO] Booting worker with pid: 2
+2026-01-28T01:19:00.612259252Z [err]  [2026-01-28 01:19:00 +0000] [3] [INFO] Booting worker with pid: 3
+2026-01-28T01:19:00.705621588Z [err]  [2026-01-28 01:19:00 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:19:00.705628648Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:00.705636197Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:00.705642459Z [err]      worker.init_process()
+2026-01-28T01:19:00.705648333Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:00.705656357Z [err]      self.load_wsgi()
+2026-01-28T01:19:00.705663042Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:00.705669069Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:00.705674935Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.705685182Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:00.705691331Z [err]      self.callable = self.load()
+2026-01-28T01:19:00.705697704Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:00.705703695Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:00.705709819Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:00.705716083Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.705721786Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:00.705730315Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:00.705736674Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.705742562Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:00.705748235Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:00.705754111Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.707947191Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:00.707970532Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:00.707981676Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:00.707983248Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:00.707989666Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:00.707990249Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:00.707996784Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.707998268Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:00.708003903Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:00.708005890Z [err]      db.init_app(app)
+2026-01-28T01:19:00.708010986Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:00.708013187Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:00.708017674Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:00.708021092Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:00.708026504Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.708031996Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:00.708037445Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:00.708045314Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.708051126Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:00.709085727Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:00.709096564Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.709103858Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:00.709110371Z [err]      import psycopg2
+2026-01-28T01:19:00.709117209Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:00.709122264Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.709125046Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:00.709128387Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:00.709134611Z [err]  [2026-01-28 01:19:00 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:19:00.709135486Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:00.709140946Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:00.709145091Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.709150030Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:00.762198144Z [err]  [2026-01-28 01:19:00 +0000] [2] [ERROR] Exception in worker process
+2026-01-28T01:19:00.762204631Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:00.762212627Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:00.762218366Z [err]      worker.init_process()
+2026-01-28T01:19:00.762224467Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:00.762230173Z [err]      self.load_wsgi()
+2026-01-28T01:19:00.762237447Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:00.762243432Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:00.762248712Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.762254435Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:00.762260273Z [err]      self.callable = self.load()
+2026-01-28T01:19:00.762266718Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:00.762272235Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:00.762279443Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:00.762285933Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.762293032Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:00.762299095Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:00.762305374Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.762313240Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:00.762320094Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:00.762326540Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.765166882Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:00.765183471Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.765197588Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:00.765197822Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:00.765211799Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:00.765212011Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:00.765221416Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.765232403Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:00.765239574Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:00.765247538Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:00.765253641Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:00.765259143Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:00.765266629Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:00.765273110Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:00.765282492Z [err]      db.init_app(app)
+2026-01-28T01:19:00.765289084Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:00.765305123Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:00.765312222Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.765318238Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:00.766625838Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:00.766640360Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:00.766651530Z [err]  [2026-01-28 01:19:00 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:19:00.766656622Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.766662686Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:00.766667803Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:00.766672295Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:00.766677870Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.766682770Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:00.766687168Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:00.766691718Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:00.766696647Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:00.766700698Z [err]      import psycopg2
+2026-01-28T01:19:01.500974576Z [err]  [2026-01-28 01:19:00 +0000] [1] [INFO] Worker (pid:2) was sent SIGTERM!
+2026-01-28T01:19:01.500987481Z [err]  [2026-01-28 01:19:01 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:19:01.500994961Z [err]  [2026-01-28 01:19:01 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2026-01-28T01:19:01.501552667Z [err]  [2026-01-28 01:19:00 +0000] [1] [ERROR] Worker (pid:3) exited with code 3.
+2026-01-28T01:19:02.437591292Z [err]  [2026-01-28 01:19:02 +0000] [3] [INFO] Booting worker with pid: 3
+2026-01-28T01:19:02.437668483Z [err]  [2026-01-28 01:19:02 +0000] [1] [INFO] Starting gunicorn 24.1.1
+2026-01-28T01:19:02.437680400Z [err]  [2026-01-28 01:19:02 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+2026-01-28T01:19:02.437687706Z [err]  [2026-01-28 01:19:02 +0000] [1] [INFO] Using worker: sync
+2026-01-28T01:19:02.437693869Z [err]  [2026-01-28 01:19:02 +0000] [2] [INFO] Booting worker with pid: 2
+2026-01-28T01:19:02.679003464Z [err]  [2026-01-28 01:19:02 +0000] [2] [ERROR] Exception in worker process
+2026-01-28T01:19:02.679010435Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:02.679021813Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:02.679027830Z [err]      worker.init_process()
+2026-01-28T01:19:02.679033400Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:02.679041273Z [err]      self.load_wsgi()
+2026-01-28T01:19:02.679046807Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:02.679052034Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:02.679058033Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.679063128Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:02.679068577Z [err]      self.callable = self.load()
+2026-01-28T01:19:02.679081567Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:02.679091056Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:02.679097292Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:02.679104248Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.679111064Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:02.679117614Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:02.679123398Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.679129508Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:02.679138406Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:02.679145979Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.682374574Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:02.682381967Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:02.682388705Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.682394664Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:02.682399931Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:02.682406650Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:02.682415887Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:02.682422532Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:02.682429017Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:02.682435201Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:02.682441321Z [err]      db.init_app(app)
+2026-01-28T01:19:02.682448199Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:02.682454680Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:02.682461114Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.682467356Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:02.682476168Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:02.682482829Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.682489455Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:02.682496966Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:02.684987250Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.684995726Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:02.685000971Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:02.685007330Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:02.685013541Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.685019439Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:02.685025825Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:02.685031083Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.685036736Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:02.685042687Z [err]      import psycopg2
+2026-01-28T01:19:02.685048712Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:02.685054519Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:02.685060342Z [err]  [2026-01-28 01:19:02 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:19:02.803478571Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:02.803490221Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.803515979Z [err]  [2026-01-28 01:19:02 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:19:02.803522517Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:02.803529112Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:02.803535236Z [err]      worker.init_process()
+2026-01-28T01:19:02.803541563Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:02.803546825Z [err]      self.load_wsgi()
+2026-01-28T01:19:02.803553843Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:02.803562157Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:02.803567495Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.803573373Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:02.803579548Z [err]      self.callable = self.load()
+2026-01-28T01:19:02.803586084Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:02.803591537Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:02.803597222Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:02.803606026Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.803611597Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:02.803617452Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:02.803623871Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.803629241Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:02.805813981Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:02.805819839Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:02.805825937Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.805831190Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:02.805836089Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:02.805841985Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:02.805848662Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:02.805854938Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:02.805861164Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:02.805867478Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:02.805873906Z [err]      db.init_app(app)
+2026-01-28T01:19:02.805879801Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:02.805896694Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:02.805908035Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.805914102Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:02.805920008Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:02.805925856Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.805931799Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:02.805938079Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:02.810026615Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:02.810039496Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:02.810046830Z [err]  [2026-01-28 01:19:02 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:19:02.810062975Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.810073627Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:02.810079570Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:02.810085651Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:02.810092203Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.810098907Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:02.810104949Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:02.810111596Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:02.810117808Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:02.810124125Z [err]      import psycopg2
+2026-01-28T01:19:03.405429117Z [err]  [2026-01-28 01:19:02 +0000] [1] [ERROR] Worker (pid:2) exited with code 3.
+2026-01-28T01:19:03.405438868Z [err]  [2026-01-28 01:19:02 +0000] [1] [INFO] Worker (pid:3) was sent SIGTERM!
+2026-01-28T01:19:03.405444638Z [err]  [2026-01-28 01:19:03 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:19:03.405449022Z [err]  [2026-01-28 01:19:03 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2026-01-28T01:19:04.480458284Z [err]  [2026-01-28 01:19:04 +0000] [2] [INFO] Booting worker with pid: 2
+2026-01-28T01:19:04.480468456Z [err]  [2026-01-28 01:19:04 +0000] [1] [INFO] Starting gunicorn 24.1.1
+2026-01-28T01:19:04.480470628Z [err]  [2026-01-28 01:19:04 +0000] [3] [INFO] Booting worker with pid: 3
+2026-01-28T01:19:04.480473735Z [err]  [2026-01-28 01:19:04 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+2026-01-28T01:19:04.480477882Z [err]  [2026-01-28 01:19:04 +0000] [1] [INFO] Using worker: sync
+2026-01-28T01:19:04.703568084Z [err]  [2026-01-28 01:19:04 +0000] [2] [ERROR] Exception in worker process
+2026-01-28T01:19:04.703573902Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:04.703579511Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:04.703585353Z [err]      worker.init_process()
+2026-01-28T01:19:04.703591125Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:04.703596690Z [err]      self.load_wsgi()
+2026-01-28T01:19:04.703602320Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:04.703608541Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:04.703614021Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.703620039Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:04.703625662Z [err]      self.callable = self.load()
+2026-01-28T01:19:04.703631338Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:04.703636925Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:04.703642576Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:04.703649642Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.703655525Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:04.703661477Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:04.703667263Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.703672780Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:04.703679665Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:04.703685440Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.706682143Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:04.706694278Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:04.706702097Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.706706377Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:04.706710009Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:04.706714435Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:04.706717517Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:04.706722455Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.706729206Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:04.706735810Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:04.706741950Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:04.706748616Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:04.706755001Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:04.706761011Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:04.706767358Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:04.706778074Z [err]      db.init_app(app)
+2026-01-28T01:19:04.706783903Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:04.706790054Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:04.706796117Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.709292485Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.709301888Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:04.709308891Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:04.709316671Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:04.709322971Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.709346509Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:04.709356590Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:04.709362470Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.709368457Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:04.709375759Z [err]      import psycopg2
+2026-01-28T01:19:04.709381962Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:04.709388228Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:04.709394118Z [err]  [2026-01-28 01:19:04 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:19:04.749431623Z [err]  [2026-01-28 01:19:04 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:19:04.749439609Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:04.749445703Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:04.749451006Z [err]      worker.init_process()
+2026-01-28T01:19:04.749456368Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:04.749461811Z [err]      self.load_wsgi()
+2026-01-28T01:19:04.749469710Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:04.749489601Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:04.749495718Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.749501849Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:04.749508164Z [err]      self.callable = self.load()
+2026-01-28T01:19:04.749515585Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:04.749521492Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:04.749526599Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:04.749531950Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.749535867Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:04.749539947Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:04.749544172Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.749548967Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:04.749553506Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:04.749558288Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.752218861Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:04.752219042Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:04.752230027Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:04.752230070Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.752237070Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:04.752239508Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.752245543Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:04.752248105Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:04.752253264Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.752255730Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:04.752263491Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:04.752264387Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:04.752269380Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:04.752273713Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:04.752279077Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:04.752285937Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:04.752286475Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:04.752290924Z [err]      db.init_app(app)
+2026-01-28T01:19:04.752295482Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:04.755026994Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.755035823Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:04.755041900Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:04.755047119Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:04.755052528Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.755058034Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:04.755063312Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:04.755068220Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:04.755072996Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:04.755085074Z [err]      import psycopg2
+2026-01-28T01:19:04.755090006Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:04.755095324Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:04.755100481Z [err]  [2026-01-28 01:19:04 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:19:04.843659148Z [err]  [2026-01-28 01:19:04 +0000] [1] [ERROR] Worker (pid:2) exited with code 3.
+2026-01-28T01:19:05.401729084Z [err]  [2026-01-28 01:19:04 +0000] [1] [INFO] Worker (pid:3) was sent SIGTERM!
+2026-01-28T01:19:05.401740337Z [err]  [2026-01-28 01:19:05 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:19:05.401746194Z [err]  [2026-01-28 01:19:05 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2026-01-28T01:19:06.393175473Z [err]  [2026-01-28 01:19:06 +0000] [1] [INFO] Starting gunicorn 24.1.1
+2026-01-28T01:19:06.393180151Z [err]  [2026-01-28 01:19:06 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+2026-01-28T01:19:06.393184262Z [err]  [2026-01-28 01:19:06 +0000] [1] [INFO] Using worker: sync
+2026-01-28T01:19:06.393188835Z [err]  [2026-01-28 01:19:06 +0000] [2] [INFO] Booting worker with pid: 2
+2026-01-28T01:19:06.393192916Z [err]  [2026-01-28 01:19:06 +0000] [3] [INFO] Booting worker with pid: 3
+2026-01-28T01:19:06.608803296Z [err]      self.callable = self.load()
+2026-01-28T01:19:06.608805250Z [err]  [2026-01-28 01:19:06 +0000] [2] [ERROR] Exception in worker process
+2026-01-28T01:19:06.608820041Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:06.608822013Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:06.608829634Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:06.608830245Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:06.608838001Z [err]      worker.init_process()
+2026-01-28T01:19:06.608838591Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:06.608846882Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:06.608847114Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.608855168Z [err]      self.load_wsgi()
+2026-01-28T01:19:06.608855584Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:06.608863529Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:06.608864679Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:06.608871942Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:06.608873019Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.608880833Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.608881692Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:06.608889346Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:06.608890304Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:06.608897321Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.610861884Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:06.610867888Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:06.610871988Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:06.610876056Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:06.610880264Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:06.610886362Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.610887316Z [err]      db.init_app(app)
+2026-01-28T01:19:06.610893823Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:06.610895483Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:06.610900739Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:06.610903872Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:06.610909175Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.610911917Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:06.610917728Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:06.610919838Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:06.610925423Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:06.610932490Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.610938781Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:06.610943872Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:06.613374106Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.613385859Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:06.613392692Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:06.613398931Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.613399525Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.613407421Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:06.613407733Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:06.613414505Z [err]      import psycopg2
+2026-01-28T01:19:06.613416790Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:06.613422868Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:06.613425342Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:06.613429188Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:06.613434406Z [err]  [2026-01-28 01:19:06 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:19:06.706504573Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:06.706516700Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.706524999Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:06.706531348Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:06.706537517Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.706550506Z [err]  [2026-01-28 01:19:06 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:19:06.706555154Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:06.706560786Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:06.706598366Z [err]      worker.init_process()
+2026-01-28T01:19:06.706605979Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:06.706611052Z [err]      self.load_wsgi()
+2026-01-28T01:19:06.706615400Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:06.706619918Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:06.706624266Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.706628203Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:06.706632036Z [err]      self.callable = self.load()
+2026-01-28T01:19:06.706635819Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:06.706642075Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:06.706646851Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:06.706651097Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.706654996Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:06.708427338Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:06.708438025Z [err]      db.init_app(app)
+2026-01-28T01:19:06.708447035Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:06.708455494Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:06.708461979Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.708470614Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:06.708478669Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:06.708487307Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.708487886Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:06.708497024Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:06.708497163Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:06.708504633Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.708509170Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:06.708513055Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:06.708518548Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:06.708524722Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:06.708530397Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:06.708535520Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:06.708541523Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:06.710781726Z [err]      import psycopg2
+2026-01-28T01:19:06.710790452Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:06.710795932Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.710797677Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:06.710804767Z [err]  [2026-01-28 01:19:06 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:19:06.710804887Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:06.710812527Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:06.710818527Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:06.710825285Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.710830884Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:06.710836727Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:06.710842393Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:06.710848104Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:06.761431777Z [err]  [2026-01-28 01:19:06 +0000] [1] [ERROR] Worker (pid:2) exited with code 3.
+2026-01-28T01:19:07.409813495Z [err]  [2026-01-28 01:19:06 +0000] [1] [INFO] Worker (pid:3) was sent SIGTERM!
+2026-01-28T01:19:07.409819084Z [err]  [2026-01-28 01:19:06 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:19:07.409824213Z [err]  [2026-01-28 01:19:06 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2026-01-28T01:19:08.462993225Z [err]  [2026-01-28 01:19:08 +0000] [1] [INFO] Starting gunicorn 24.1.1
+2026-01-28T01:19:08.462996922Z [err]  [2026-01-28 01:19:08 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+2026-01-28T01:19:08.463000702Z [err]  [2026-01-28 01:19:08 +0000] [1] [INFO] Using worker: sync
+2026-01-28T01:19:08.463004913Z [err]  [2026-01-28 01:19:08 +0000] [2] [INFO] Booting worker with pid: 2
+2026-01-28T01:19:08.463009385Z [err]  [2026-01-28 01:19:08 +0000] [3] [INFO] Booting worker with pid: 3
+2026-01-28T01:19:08.673067130Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.673067490Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:08.673079832Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:08.673081503Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:08.673086168Z [err]  [2026-01-28 01:19:08 +0000] [2] [ERROR] Exception in worker process
+2026-01-28T01:19:08.673089247Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:08.673091241Z [err]      worker.init_process()
+2026-01-28T01:19:08.673097282Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.673099950Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:08.673107624Z [err]      self.load_wsgi()
+2026-01-28T01:19:08.673113912Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:08.673120435Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:08.673126780Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.673135283Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:08.673141724Z [err]      self.callable = self.load()
+2026-01-28T01:19:08.673147788Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:08.673153668Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:08.673159807Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:08.673165537Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.673171631Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:08.673178777Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:08.675083277Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:08.675102168Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:08.675109382Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.675115389Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:08.675120788Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:08.675132214Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:08.675137942Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:08.675143449Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:08.675148562Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:08.675153929Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:08.675159143Z [err]      db.init_app(app)
+2026-01-28T01:19:08.675164808Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:08.675171343Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:08.675177123Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.675184231Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:08.675189481Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:08.675193453Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.675197841Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:08.675201599Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:08.677358274Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.677368503Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:08.677375996Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:08.677382188Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:08.677388408Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.677400271Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:08.677411408Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:08.677418491Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.677424474Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:08.677450423Z [err]      import psycopg2
+2026-01-28T01:19:08.677456370Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:08.677462472Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:08.677468269Z [err]  [2026-01-28 01:19:08 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:19:08.696389988Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:08.696403195Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.696411597Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:08.696419176Z [err]      self.callable = self.load()
+2026-01-28T01:19:08.696421654Z [err]  [2026-01-28 01:19:08 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:19:08.696427374Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:08.696430932Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:08.696437492Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:08.696439669Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:08.696446199Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:08.696447524Z [err]      worker.init_process()
+2026-01-28T01:19:08.696454403Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.696455909Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:08.696463484Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:08.696463890Z [err]      self.load_wsgi()
+2026-01-28T01:19:08.696472579Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:08.696473461Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:08.696480518Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.696485898Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:08.696491702Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:08.696496928Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.698407079Z [err]      db.init_app(app)
+2026-01-28T01:19:08.698419153Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:08.698425209Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:08.698431224Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.698436617Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:08.698437480Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:08.698443726Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:08.698450280Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:08.698452026Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.698458985Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:08.698463898Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:08.698464989Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.698478012Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:08.698483549Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:08.698489606Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:08.698494961Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:08.698502327Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:08.698508997Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:08.698514967Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:08.701660508Z [err]  [2026-01-28 01:19:08 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:19:08.701681301Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.701688119Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:08.701700900Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:08.701707135Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:08.701712604Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.701717932Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:08.701723248Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:08.701728578Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:08.701735740Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:08.701740870Z [err]      import psycopg2
+2026-01-28T01:19:08.701747099Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:08.701752904Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:08.840071728Z [err]  [2026-01-28 01:19:08 +0000] [1] [ERROR] Worker (pid:2) exited with code 3.
+2026-01-28T01:19:09.405076292Z [err]  [2026-01-28 01:19:09 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:19:09.405084945Z [err]  [2026-01-28 01:19:09 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2026-01-28T01:19:09.405116253Z [err]  [2026-01-28 01:19:08 +0000] [1] [INFO] Worker (pid:3) was sent SIGTERM!
+2026-01-28T01:19:10.451598972Z [err]  [2026-01-28 01:19:10 +0000] [1] [INFO] Using worker: sync
+2026-01-28T01:19:10.451606701Z [err]  [2026-01-28 01:19:10 +0000] [2] [INFO] Booting worker with pid: 2
+2026-01-28T01:19:10.451612924Z [err]  [2026-01-28 01:19:10 +0000] [3] [INFO] Booting worker with pid: 3
+2026-01-28T01:19:10.451682735Z [err]  [2026-01-28 01:19:10 +0000] [1] [INFO] Starting gunicorn 24.1.1
+2026-01-28T01:19:10.451697829Z [err]  [2026-01-28 01:19:10 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+2026-01-28T01:19:10.710379897Z [err]  [2026-01-28 01:19:10 +0000] [3] [ERROR] Exception in worker process
+2026-01-28T01:19:10.710380674Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.710389726Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:10.710398250Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:10.710403048Z [err]      worker.init_process()
+2026-01-28T01:19:10.710409025Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:10.710413702Z [err]      self.load_wsgi()
+2026-01-28T01:19:10.710417688Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:10.710422130Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:10.710426688Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.710431029Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:10.710435219Z [err]      self.callable = self.load()
+2026-01-28T01:19:10.710439274Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:10.710443616Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:10.710447819Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:10.710451696Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.710455975Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:10.710460359Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:10.710464672Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.710469172Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:10.710473499Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:10.712541613Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.712549883Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:10.712553113Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:10.712560412Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:10.712560903Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:10.712567995Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.712574378Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:10.712580256Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:10.712587373Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:10.712593519Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:10.712599399Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:10.712604926Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:10.712610695Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:10.712616751Z [err]      db.init_app(app)
+2026-01-28T01:19:10.712622709Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:10.712629230Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:10.712636323Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.712642610Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:10.712648283Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:10.715526127Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.715536561Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:10.715543882Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:10.715550296Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:10.715557315Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.715563586Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:10.715569639Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:10.715576247Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.715582082Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:10.715588261Z [err]      import psycopg2
+2026-01-28T01:19:10.715593965Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:10.715599590Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:10.715605957Z [err]  [2026-01-28 01:19:10 +0000] [3] [INFO] Worker exiting (pid: 3)
+2026-01-28T01:19:10.771903815Z [err]  [2026-01-28 01:19:10 +0000] [2] [ERROR] Exception in worker process
+2026-01-28T01:19:10.771907672Z [err]  Traceback (most recent call last):
+2026-01-28T01:19:10.771911762Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 641, in spawn_worker
+2026-01-28T01:19:10.771915498Z [err]      worker.init_process()
+2026-01-28T01:19:10.771919452Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+2026-01-28T01:19:10.771923286Z [err]      self.load_wsgi()
+2026-01-28T01:19:10.771928466Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+2026-01-28T01:19:10.771934449Z [err]      self.wsgi = self.app.wsgi()
+2026-01-28T01:19:10.771940392Z [err]                  ^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.771945769Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+2026-01-28T01:19:10.771949960Z [err]      self.callable = self.load()
+2026-01-28T01:19:10.771953908Z [err]                      ^^^^^^^^^^^
+2026-01-28T01:19:10.771959072Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+2026-01-28T01:19:10.771963201Z [err]      return self.load_wsgiapp()
+2026-01-28T01:19:10.771972557Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.771976553Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+2026-01-28T01:19:10.771980212Z [err]      return util.import_app(self.app_uri)
+2026-01-28T01:19:10.771984399Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.771988803Z [err]    File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 366, in import_app
+2026-01-28T01:19:10.771992745Z [err]      mod = importlib.import_module(module)
+2026-01-28T01:19:10.771998075Z [err]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.773798375Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+2026-01-28T01:19:10.773806019Z [err]      engines[key] = self._make_engine(key, options, app)
+2026-01-28T01:19:10.773811246Z [err]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.773815744Z [err]    File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+2026-01-28T01:19:10.773820515Z [err]      return sa.engine_from_config(options, prefix="")
+2026-01-28T01:19:10.773826490Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.773827024Z [err]    File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-01-28T01:19:10.773834441Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 838, in engine_from_config
+2026-01-28T01:19:10.773836403Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-28T01:19:10.773840325Z [err]      return create_engine(url, **options)
+2026-01-28T01:19:10.773845079Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.773851786Z [err]    File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-01-28T01:19:10.773857788Z [err]    File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-01-28T01:19:10.773863454Z [err]    File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-01-28T01:19:10.773869570Z [err]    File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-01-28T01:19:10.773875573Z [err]    File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-01-28T01:19:10.773881876Z [err]    File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-01-28T01:19:10.773887945Z [err]    File "/app/app.py", line 22, in <module>
+2026-01-28T01:19:10.773894044Z [err]      db.init_app(app)
+2026-01-28T01:19:10.776147087Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.776150566Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.776161988Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 696, in import_dbapi
+2026-01-28T01:19:10.776169816Z [err]      import psycopg2
+2026-01-28T01:19:10.776176107Z [err]  ModuleNotFoundError: No module named 'psycopg2'
+2026-01-28T01:19:10.776180317Z [err]    File "<string>", line 2, in create_engine
+2026-01-28T01:19:10.776183716Z [err]  No module named 'psycopg2'
+2026-01-28T01:19:10.776192384Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-01-28T01:19:10.776193614Z [err]  [2026-01-28 01:19:10 +0000] [2] [INFO] Worker exiting (pid: 2)
+2026-01-28T01:19:10.776198148Z [err]      return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-01-28T01:19:10.776203202Z [err]             ^^^^^^^^^^^^^^^^^^^
+2026-01-28T01:19:10.776208174Z [err]    File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-01-28T01:19:10.776212631Z [err]      dbapi = dbapi_meth(**dbapi_args)
+2026-01-28T01:19:10.867835660Z [err]  [2026-01-28 01:19:10 +0000] [1] [ERROR] Worker (pid:3) exited with code 3.
+2026-01-28T01:19:11.404719172Z [err]  [2026-01-28 01:19:10 +0000] [1] [INFO] Worker (pid:2) was sent SIGTERM!
+2026-01-28T01:19:11.404725419Z [err]  [2026-01-28 01:19:11 +0000] [1] [ERROR] Shutting down: Master
+2026-01-28T01:19:11.404732825Z [err]  [2026-01-28 01:19:11 +0000] [1] [ERROR] Reason: Worker failed to boot.
