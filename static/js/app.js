@@ -198,6 +198,7 @@ async function downloadSelected(mode) {
     downloadNewBtn.disabled = true;
 
     try {
+        // Start the download job
         const response = await fetch('/api/download', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -213,24 +214,51 @@ async function downloadSelected(mode) {
             throw new Error(error.error || 'Erreur de téléchargement');
         }
 
-        // Simulate progress (real progress would need WebSocket)
-        let progress = 0;
-        const interval = setInterval(() => {
-            progress += 5;
-            if (progress <= 90) {
-                progressFill.style.width = `${progress}%`;
-                progressText.textContent = `Téléchargement en cours... ${progress}%`;
-            }
-        }, 500);
+        const { job_id, total } = await response.json();
 
-        // Get the blob
-        const blob = await response.blob();
-        clearInterval(interval);
+        // Listen to progress via SSE
+        await new Promise((resolve, reject) => {
+            const eventSource = new EventSource(`/api/download/progress/${job_id}`);
 
+            eventSource.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+
+                if (data.error) {
+                    eventSource.close();
+                    reject(new Error(data.error));
+                    return;
+                }
+
+                // Update progress bar
+                const percent = Math.round((data.progress / data.total) * 100);
+                progressFill.style.width = `${percent}%`;
+                progressText.textContent = data.message || `Téléchargement ${data.progress}/${data.total}...`;
+
+                if (data.status === 'completed') {
+                    eventSource.close();
+                    resolve(job_id);
+                } else if (data.status === 'failed') {
+                    eventSource.close();
+                    reject(new Error(data.error || 'Échec du téléchargement'));
+                }
+            };
+
+            eventSource.onerror = () => {
+                eventSource.close();
+                reject(new Error('Connexion perdue'));
+            };
+        });
+
+        // Download the file
         progressFill.style.width = '100%';
-        progressText.textContent = 'Terminé !';
+        progressText.textContent = 'Téléchargement du fichier...';
 
-        // Download file
+        const fileResponse = await fetch(`/api/download/file/${job_id}`);
+        if (!fileResponse.ok) {
+            throw new Error('Erreur lors du téléchargement du fichier');
+        }
+
+        const blob = await fileResponse.blob();
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -239,6 +267,8 @@ async function downloadSelected(mode) {
         a.click();
         window.URL.revokeObjectURL(url);
         a.remove();
+
+        progressText.textContent = 'Terminé !';
 
         // Mark tracks as downloaded in UI
         trackInfos.forEach(info => {

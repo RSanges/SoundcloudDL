@@ -2,11 +2,18 @@ from flask import Flask, render_template, jsonify, request, send_file, Response
 from flask_login import LoginManager, login_required, current_user
 import os
 import json
+import uuid
+import threading
+import time
 from config import Config
 from models import db, User, DownloadHistory
 from auth import auth
 from downloader import SoundCloudScraper, Downloader, estimate_download_size, format_size
 from rate_limiter import rate_limit_required, create_download_job, complete_job
+
+# In-memory storage for download progress and files
+# Format: {job_id: {'progress': 0, 'total': 0, 'message': '', 'status': 'pending|processing|completed|failed', 'file_path': None, 'error': None}}
+download_jobs = {}
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -116,7 +123,7 @@ def get_tracks():
 @login_required
 @rate_limit_required
 def download_tracks():
-    """Download selected tracks as ZIP"""
+    """Start download job and return job_id for progress tracking"""
     data = request.get_json()
     track_urls = data.get('tracks', [])
     track_infos = data.get('track_infos', [])  # Full track info for history
@@ -129,55 +136,135 @@ def download_tracks():
         return jsonify({'error': f'Maximum {Config.MAX_TRACKS_PER_DOWNLOAD} morceaux par téléchargement'}), 400
     
     # Create download job
-    job = create_download_job(current_user.id, len(track_urls))
+    db_job = create_download_job(current_user.id, len(track_urls))
+    job_id = str(uuid.uuid4())
+    user_id = current_user.id
     
-    try:
-        # Prepare tracks list
-        tracks = [{'url': url, 'title': info.get('title', 'Unknown'), 'id': info.get('id')} 
-                  for url, info in zip(track_urls, track_infos)]
-        
-        # Download
-        downloader = Downloader()
-        zip_path = downloader.download_tracks(tracks, f"soundcloud_{current_user.id}")
-        
-        # Record in history
-        for info in track_infos:
-            if info.get('id'):
-                existing = DownloadHistory.query.filter_by(
-                    user_id=current_user.id,
-                    track_id=info['id']
-                ).first()
+    # Initialize progress tracking
+    download_jobs[job_id] = {
+        'progress': 0,
+        'total': len(track_urls),
+        'message': 'Démarrage...',
+        'status': 'processing',
+        'file_path': None,
+        'error': None,
+        'db_job_id': db_job.id
+    }
+    
+    # Prepare tracks list
+    tracks = [{'url': url, 'title': info.get('title', 'Unknown'), 'id': info.get('id')} 
+              for url, info in zip(track_urls, track_infos)]
+    
+    # Start download in background thread
+    def download_task():
+        try:
+            def progress_callback(data):
+                download_jobs[job_id].update({
+                    'progress': data['current'],
+                    'message': data['message'],
+                })
+            
+            downloader = Downloader(progress_callback=progress_callback)
+            zip_path = downloader.download_tracks(tracks, f"soundcloud_{user_id}")
+            
+            # Record in history (need app context)
+            with app.app_context():
+                for info in track_infos:
+                    if info.get('id'):
+                        existing = DownloadHistory.query.filter_by(
+                            user_id=user_id,
+                            track_id=info['id']
+                        ).first()
+                        
+                        if not existing:
+                            history = DownloadHistory(
+                                user_id=user_id,
+                                track_id=info['id'],
+                                track_url=info.get('url', ''),
+                                track_title=info.get('title', '')
+                            )
+                            db.session.add(history)
                 
-                if not existing:
-                    history = DownloadHistory(
-                        user_id=current_user.id,
-                        track_id=info['id'],
-                        track_url=info.get('url', ''),
-                        track_title=info.get('title', '')
-                    )
-                    db.session.add(history)
-        
-        db.session.commit()
-        complete_job(job.id, success=True)
-        
-        # Send file
-        response = send_file(
-            zip_path,
-            mimetype='application/zip',
-            as_attachment=True,
-            download_name='soundcloud_download.zip'
-        )
-        
-        # Cleanup after sending (using after_this_request)
-        @response.call_on_close
-        def cleanup():
-            downloader.cleanup()
-        
-        return response
-        
-    except Exception as e:
-        complete_job(job.id, success=False, error=str(e))
-        return jsonify({'error': f'Erreur: {str(e)}'}), 500
+                db.session.commit()
+                complete_job(db_job.id, success=True)
+            
+            download_jobs[job_id].update({
+                'status': 'completed',
+                'file_path': zip_path,
+                'message': 'Terminé !',
+                'progress': len(track_urls),
+                'downloader': downloader  # Keep reference for cleanup
+            })
+            
+        except Exception as e:
+            with app.app_context():
+                complete_job(db_job.id, success=False, error=str(e))
+            download_jobs[job_id].update({
+                'status': 'failed',
+                'error': str(e),
+                'message': f'Erreur: {str(e)}'
+            })
+    
+    thread = threading.Thread(target=download_task)
+    thread.daemon = True
+    thread.start()
+    
+    return jsonify({'job_id': job_id, 'total': len(track_urls)})
+
+
+@app.route('/api/download/progress/<job_id>')
+@login_required
+def download_progress(job_id):
+    """SSE endpoint for real-time progress updates"""
+    def generate():
+        while True:
+            if job_id not in download_jobs:
+                yield f"data: {json.dumps({'error': 'Job not found'})}\n\n"
+                break
+            
+            job = download_jobs[job_id]
+            yield f"data: {json.dumps(job, default=str)}\n\n"
+            
+            if job['status'] in ('completed', 'failed'):
+                break
+            
+            time.sleep(0.5)
+    
+    return Response(generate(), mimetype='text/event-stream')
+
+
+@app.route('/api/download/file/<job_id>')
+@login_required
+def download_file(job_id):
+    """Download the completed ZIP file"""
+    if job_id not in download_jobs:
+        return jsonify({'error': 'Job not found'}), 404
+    
+    job = download_jobs[job_id]
+    
+    if job['status'] != 'completed':
+        return jsonify({'error': 'Download not ready'}), 400
+    
+    if not job.get('file_path') or not os.path.exists(job['file_path']):
+        return jsonify({'error': 'File not found'}), 404
+    
+    response = send_file(
+        job['file_path'],
+        mimetype='application/zip',
+        as_attachment=True,
+        download_name='soundcloud_download.zip'
+    )
+    
+    # Cleanup after sending
+    @response.call_on_close
+    def cleanup():
+        if 'downloader' in job:
+            job['downloader'].cleanup()
+        # Remove job from memory after a delay
+        if job_id in download_jobs:
+            del download_jobs[job_id]
+    
+    return response
 
 
 @app.route('/api/history')
