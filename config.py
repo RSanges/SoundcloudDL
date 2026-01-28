@@ -18,7 +18,7 @@ class Config:
     
     # Rate Limiting
     RATE_LIMIT_PER_HOUR = 10  # Max downloads per user per hour
-    RATE_LIMIT_GLOBAL_PER_MINUTE = 5  # Max concurrent downloads server-wide
+    RATE_LIMIT_GLOBAL_PER_MINUTE = 10  # Max concurrent downloads server-wide
     
     # Download settings
     TEMP_DOWNLOAD_DIR = os.environ.get('TEMP_DIR', 'data/temp')

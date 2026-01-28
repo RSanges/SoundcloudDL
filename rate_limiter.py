@@ -31,6 +31,18 @@ def check_rate_limit(user_id: int) -> tuple[bool, str]:
     if user_downloads >= Config.RATE_LIMIT_PER_HOUR:
         return False, f"Limite atteinte: {Config.RATE_LIMIT_PER_HOUR} téléchargements par heure"
     
+    # Cleanup stale jobs (processing for more than 30 minutes)
+    stale_threshold = now - timedelta(minutes=30)
+    stale_jobs = DownloadQueue.query.filter(
+        DownloadQueue.status == 'processing',
+        DownloadQueue.created_at < stale_threshold
+    ).all()
+    for job in stale_jobs:
+        job.status = 'failed'
+        job.error_message = 'Timeout - job trop long'
+    if stale_jobs:
+        db.session.commit()
+    
     # Check global concurrent downloads
     active_downloads = DownloadQueue.query.filter(
         DownloadQueue.status == 'processing'
