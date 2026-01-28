@@ -251,44 +251,63 @@ async function downloadSelected(mode) {
         const { job_id, total } = await response.json();
         currentJobId = job_id;
 
-        // Listen to progress via SSE
+        // Listen to progress via SSE with reconnection support
         await new Promise((resolve, reject) => {
             if (cancelled) {
                 reject(new Error('Annulé'));
                 return;
             }
 
-            eventSource = new EventSource(`/api/download/progress/${job_id}`);
+            let retryCount = 0;
+            const maxRetries = 10;
+            let lastProgress = 0;
 
-            eventSource.onmessage = (event) => {
-                const data = JSON.parse(event.data);
+            const connectSSE = () => {
+                if (cancelled) return;
 
-                if (data.error) {
+                eventSource = new EventSource(`/api/download/progress/${job_id}`);
+
+                eventSource.onmessage = (event) => {
+                    const data = JSON.parse(event.data);
+                    retryCount = 0; // Reset retry count on successful message
+
+                    if (data.error) {
+                        eventSource.close();
+                        reject(new Error(data.error));
+                        return;
+                    }
+
+                    // Update progress bar
+                    lastProgress = data.progress;
+                    const percent = Math.round((data.progress / data.total) * 100);
+                    progressFill.style.width = `${percent}%`;
+                    progressText.textContent = data.message || `Téléchargement ${data.progress}/${data.total}...`;
+
+                    if (data.status === 'completed') {
+                        eventSource.close();
+                        resolve(job_id);
+                    } else if (data.status === 'failed' || data.status === 'cancelled') {
+                        eventSource.close();
+                        reject(new Error(data.error || 'Échec du téléchargement'));
+                    }
+                };
+
+                eventSource.onerror = () => {
                     eventSource.close();
-                    reject(new Error(data.error));
-                    return;
-                }
+                    if (cancelled) return;
 
-                // Update progress bar
-                const percent = Math.round((data.progress / data.total) * 100);
-                progressFill.style.width = `${percent}%`;
-                progressText.textContent = data.message || `Téléchargement ${data.progress}/${data.total}...`;
-
-                if (data.status === 'completed') {
-                    eventSource.close();
-                    resolve(job_id);
-                } else if (data.status === 'failed') {
-                    eventSource.close();
-                    reject(new Error(data.error || 'Échec du téléchargement'));
-                }
+                    retryCount++;
+                    if (retryCount <= maxRetries) {
+                        console.log(`SSE connection lost, retrying (${retryCount}/${maxRetries})...`);
+                        progressText.textContent = `Reconnexion... (${retryCount}/${maxRetries})`;
+                        setTimeout(connectSSE, 2000); // Wait 2s before retry
+                    } else {
+                        reject(new Error('Connexion perdue après plusieurs tentatives'));
+                    }
+                };
             };
 
-            eventSource.onerror = () => {
-                eventSource.close();
-                if (!cancelled) {
-                    reject(new Error('Connexion perdue'));
-                }
-            };
+            connectSSE();
         });
 
         if (cancelled) return;
