@@ -25,21 +25,6 @@ python app.py
 
 Ouvrir http://localhost:5000
 
-## Déploiement sur Railway
-
-1. Créer un compte sur [railway.app](https://railway.app)
-2. Connecter votre repo GitHub
-3. Railway détectera automatiquement le Dockerfile
-4. Ajouter les variables d'environnement :
-   - `SECRET_KEY` : une clé secrète aléatoire
-
-## Variables d'environnement
-
-| Variable | Description | Défaut |
-|----------|-------------|--------|
-| `SECRET_KEY` | Clé secrète Flask | `dev-secret-key...` |
-| `DATABASE_URL` | URL de la base de données | `sqlite:///data/app.db` |
-
 ## Structure
 
 ```
