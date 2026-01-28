@@ -286,6 +286,17 @@ body::before {
     background: var(--bg-card-hover);
 }
 
+.btn-danger {
+    background: linear-gradient(135deg, var(--error) 0%, #cc2020 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(255, 61, 61, 0.3);
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(255, 61, 61, 0.4);
+}
+
 .btn-ghost {
     background: transparent;
     color: var(--text-secondary);

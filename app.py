@@ -148,7 +148,8 @@ def download_tracks():
         'status': 'processing',
         'file_path': None,
         'error': None,
-        'db_job_id': db_job.id
+        'db_job_id': db_job.id,
+        'cancelled': False
     }
     
     # Prepare tracks list
@@ -159,6 +160,9 @@ def download_tracks():
     def download_task():
         try:
             def progress_callback(data):
+                # Check if cancelled
+                if download_jobs[job_id].get('cancelled'):
+                    raise Exception('Téléchargement annulé')
                 download_jobs[job_id].update({
                     'progress': data['current'],
                     'message': data['message'],
@@ -265,6 +269,31 @@ def download_file(job_id):
             del download_jobs[job_id]
     
     return response
+
+
+@app.route('/api/download/cancel/<job_id>', methods=['POST'])
+@login_required
+def cancel_download(job_id):
+    """Cancel a running download"""
+    if job_id not in download_jobs:
+        return jsonify({'error': 'Job not found'}), 404
+    
+    job = download_jobs[job_id]
+    
+    if job['status'] != 'processing':
+        return jsonify({'error': 'Job is not running'}), 400
+    
+    # Mark as cancelled
+    job['cancelled'] = True
+    job['status'] = 'failed'
+    job['message'] = 'Annulé par l\'utilisateur'
+    job['error'] = 'Téléchargement annulé'
+    
+    # Cleanup if downloader exists
+    if 'downloader' in job:
+        job['downloader'].cleanup()
+    
+    return jsonify({'success': True, 'message': 'Téléchargement annulé'})
 
 
 @app.route('/api/history')

@@ -193,9 +193,43 @@ async function downloadSelected(mode) {
     progressFill.style.width = '0%';
     progressText.textContent = `Préparation de ${tracksToDownload.length} morceau(x)...`;
 
+    // Show cancel button
+    const cancelBtn = document.getElementById('cancelDownloadBtn');
+    if (cancelBtn) {
+        cancelBtn.style.display = 'inline-block';
+        cancelBtn.disabled = false;
+    }
+
     // Disable buttons
     downloadAllBtn.disabled = true;
     downloadNewBtn.disabled = true;
+
+    let currentJobId = null;
+    let eventSource = null;
+    let cancelled = false;
+
+    // Setup cancel button handler
+    const cancelHandler = async () => {
+        if (currentJobId && !cancelled) {
+            cancelled = true;
+            try {
+                await fetch(`/api/download/cancel/${currentJobId}`, { method: 'POST' });
+            } catch (e) {
+                console.error('Cancel failed:', e);
+            }
+            if (eventSource) {
+                eventSource.close();
+            }
+            showToast('Téléchargement annulé', 'info');
+            progressModal.classList.add('hidden');
+            downloadAllBtn.disabled = false;
+            downloadNewBtn.disabled = false;
+        }
+    };
+
+    if (cancelBtn) {
+        cancelBtn.onclick = cancelHandler;
+    }
 
     try {
         // Start the download job
@@ -215,10 +249,16 @@ async function downloadSelected(mode) {
         }
 
         const { job_id, total } = await response.json();
+        currentJobId = job_id;
 
         // Listen to progress via SSE
         await new Promise((resolve, reject) => {
-            const eventSource = new EventSource(`/api/download/progress/${job_id}`);
+            if (cancelled) {
+                reject(new Error('Annulé'));
+                return;
+            }
+
+            eventSource = new EventSource(`/api/download/progress/${job_id}`);
 
             eventSource.onmessage = (event) => {
                 const data = JSON.parse(event.data);
@@ -245,13 +285,20 @@ async function downloadSelected(mode) {
 
             eventSource.onerror = () => {
                 eventSource.close();
-                reject(new Error('Connexion perdue'));
+                if (!cancelled) {
+                    reject(new Error('Connexion perdue'));
+                }
             };
         });
+
+        if (cancelled) return;
 
         // Download the file
         progressFill.style.width = '100%';
         progressText.textContent = 'Téléchargement du fichier...';
+
+        // Hide cancel button during file download
+        if (cancelBtn) cancelBtn.style.display = 'none';
 
         const fileResponse = await fetch(`/api/download/file/${job_id}`);
         if (!fileResponse.ok) {
@@ -280,13 +327,18 @@ async function downloadSelected(mode) {
         showToast(`${tracksToDownload.length} morceau(x) téléchargé(s)`, 'success');
 
     } catch (error) {
-        showToast(error.message, 'error');
+        if (!cancelled) {
+            showToast(error.message, 'error');
+        }
     } finally {
         setTimeout(() => {
             progressModal.classList.add('hidden');
         }, 1000);
         downloadAllBtn.disabled = false;
         downloadNewBtn.disabled = false;
+        if (cancelBtn) {
+            cancelBtn.onclick = null;
+        }
     }
 }
 
