@@ -229,7 +229,7 @@ def download_progress(job_id):
             job = download_jobs[job_id]
             yield f"data: {json.dumps(job, default=str)}\n\n"
             
-            if job['status'] in ('completed', 'failed'):
+            if job['status'] in ('completed', 'failed', 'cancelled'):
                 break
             
             time.sleep(0.5)
@@ -285,13 +285,23 @@ def cancel_download(job_id):
     
     # Mark as cancelled
     job['cancelled'] = True
-    job['status'] = 'failed'
+    job['status'] = 'cancelled'
     job['message'] = 'Annulé par l\'utilisateur'
     job['error'] = 'Téléchargement annulé'
     
     # Cleanup if downloader exists
     if 'downloader' in job:
         job['downloader'].cleanup()
+    
+    # Remove job from memory after a short delay
+    def cleanup_job():
+        time.sleep(2)
+        if job_id in download_jobs:
+            del download_jobs[job_id]
+    
+    cleanup_thread = threading.Thread(target=cleanup_job)
+    cleanup_thread.daemon = True
+    cleanup_thread.start()
     
     return jsonify({'success': True, 'message': 'Téléchargement annulé'})
 
