@@ -107,15 +107,23 @@ class SoundCloudScraper:
                             title = entry.get('title')
                             uploader = entry.get('uploader')
                             duration = entry.get('duration')
+                            track_id = entry.get('id')
                             track_url = entry.get('url') or entry.get('webpage_url')
                             
-                            # If no title, try to parse from URL
-                            # SoundCloud URLs are like: https://soundcloud.com/artist/track-name
-                            if not title and track_url:
-                                title, uploader = SoundCloudScraper._parse_track_info_from_url(track_url)
+                            # Build URL from ID if missing
+                            if not track_url and track_id:
+                                track_url = f"https://soundcloud.com/{track_id}"
+                            
+                            # If no title or title is just an ID (digits only), parse from URL
+                            if (not title or (isinstance(title, str) and title.replace('-', '').isdigit())) and track_url:
+                                parsed_title, parsed_uploader = SoundCloudScraper._parse_track_info_from_url(track_url)
+                                if parsed_title:
+                                    title = parsed_title
+                                if parsed_uploader and not uploader:
+                                    uploader = parsed_uploader
                             
                             # Fallback values
-                            title = title or 'Unknown'
+                            title = title or f'Track {track_id or "Unknown"}'
                             uploader = uploader or 'Unknown'
                             duration = duration or 180  # default 3 min
                             
@@ -123,7 +131,7 @@ class SoundCloudScraper:
                             estimated_size = int((duration / 60) * 2.5 * 1024 * 1024)
                             
                             tracks.append({
-                                'id': entry.get('id'),
+                                'id': track_id,
                                 'title': title,
                                 'url': track_url,
                                 'duration': duration,
@@ -188,13 +196,14 @@ class Downloader:
         
         total = len(tracks)
         downloaded_files = []
+        failed_count = 0
         
         ydl_opts = {
             'format': Config.YTDLP_FORMAT,
             'outtmpl': os.path.join(download_dir, '%(title)s.%(ext)s'),
             'quiet': True,
             'no_warnings': True,
-            'ignoreerrors': True,
+            'ignoreerrors': False,  # Handle errors ourselves
             'postprocessors': [
                 {
                     'key': 'FFmpegExtractAudio',
@@ -206,19 +215,25 @@ class Downloader:
             ],
         }
         
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            for i, track in enumerate(tracks):
-                self.update_progress(i + 1, total, f"Téléchargement: {track['title'][:30]}...")
-                
-                try:
+        for i, track in enumerate(tracks):
+            track_title = track.get('title', 'Unknown')[:30]
+            self.update_progress(i + 1, total, f"Téléchargement: {track_title}...")
+            
+            try:
+                with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                     ydl.download([track['url']])
-                    downloaded_files.append(track)
-                except Exception as e:
-                    print(f"Error downloading {track['title']}: {e}")
-                
-                # Delay between downloads to avoid rate limiting
-                if i < total - 1:
-                    time.sleep(Config.DOWNLOAD_DELAY_SECONDS)
+                downloaded_files.append(track)
+            except Exception as e:
+                failed_count += 1
+                print(f"Error downloading {track_title}: {str(e)[:100]}")
+                # Continue with next track
+            
+            # Delay between downloads to avoid rate limiting
+            if i < total - 1:
+                time.sleep(Config.DOWNLOAD_DELAY_SECONDS)
+        
+        if failed_count > 0:
+            print(f"Download completed: {len(downloaded_files)}/{total} OK, {failed_count} failed")
         
         # Create ZIP
         self.update_progress(total, total, "Création du ZIP...")
