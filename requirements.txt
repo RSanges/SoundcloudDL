@@ -4,3 +4,4 @@ flask-login>=0.6
 werkzeug>=3.0
 yt-dlp>=2024.0
 psycopg2-binary>=2.9
+certifi>=2024.0

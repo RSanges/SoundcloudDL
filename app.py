@@ -5,6 +5,14 @@ import json
 import uuid
 import threading
 import time
+
+# Fix SSL certificate verification on macOS (Python from python.org doesn't bundle certs)
+try:
+    import certifi
+    os.environ.setdefault('SSL_CERT_FILE', certifi.where())
+    os.environ.setdefault('REQUESTS_CA_BUNDLE', certifi.where())
+except ImportError:
+    pass
 from config import Config
 from models import db, User, DownloadHistory
 from auth import auth
